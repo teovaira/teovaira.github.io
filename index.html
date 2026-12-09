@@ -4,43 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Theodore Vairaktaris | Backend Developer</title>
-    <meta name="description" content="Backend developer in Athens working with Go, JavaScript, Python and SQL. Zone01 Athens scholar, career changer from 15 years of team leadership. Open to junior roles.">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="description" content="Backend developer in Athens working with Go, JavaScript, Python and SQL. Zone01 Athens scholar, career changer after 15 years in hospitality. Open to junior roles.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#e9e6db">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Theodore Vairaktaris | Backend Developer">
-    <meta property="og:description" content="Go, JavaScript, Python and SQL. Real-time forum, browser game, REST APIs. Open to junior backend roles.">
+    <meta property="og:description" content="Go, JavaScript, Python and SQL. A real-time forum, a browser game and web services. Open to junior backend roles.">
     <meta property="og:url" content="https://teovaira.github.io/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d1117'/%3E%3Ctext x='50' y='68' font-size='56' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%234cc2ff'%3ETV%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%233b6556'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23e9e6db'%3ETV%3C/text%3E%3C/svg%3E">
 
     <style>
         :root {
-            --bg: #0d1117;
-            --surface: #151b23;
-            --border: #2a3441;
-            --text: #e6edf3;
-            --muted: #9aa7b6;
-            --accent: #4cc2ff;
-            --accent-ink: #06222f;
-            --radius: 14px;
+            --bg: #e9e6db;
+            --panel: #dedbcd;
+            --line: #c8c4b3;
+            --text: #23221f;
+            --muted: #55524b;
+            --accent: #3b6556;
+            --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
+
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.65;
+            font-family: var(--sans);
+            font-size: 1.0625rem;
+            line-height: 1.7;
             color: var(--text);
             background: var(--bg);
+            background-image: none;
+            background-repeat: no-repeat;
         }
 
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        a:focus-visible, .btn:focus-visible {
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-decoration-color: rgba(59, 101, 86, 0.5);
+            text-underline-offset: 4px;
+        }
+        a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+        a:focus-visible {
             outline: 3px solid var(--accent);
             outline-offset: 3px;
-            border-radius: 6px;
+            border-radius: 3px;
         }
 
         .skip-link {
@@ -48,407 +59,392 @@
             left: -999px;
             top: 8px;
             background: var(--accent);
-            color: var(--accent-ink);
+            color: var(--bg);
             padding: 8px 14px;
-            border-radius: 8px;
+            border-radius: 4px;
             font-weight: 700;
             z-index: 100;
         }
         .skip-link:focus { left: 8px; }
 
-        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        /* Layout */
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+            column-gap: 88px;
+        }
 
-        /* Nav */
-        .nav {
+        .side {
             position: sticky;
             top: 0;
-            z-index: 50;
-            background: rgba(13, 17, 23, 0.92);
-            border-bottom: 1px solid var(--border);
-        }
-        .nav .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 60px;
-            gap: 16px;
-        }
-        .brand { font-weight: 700; color: var(--text); letter-spacing: 0.3px; }
-        .brand:hover { text-decoration: none; color: var(--accent); }
-        .nav ul { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
-        .nav ul a { color: var(--muted); font-size: 0.95rem; }
-        .nav ul a:hover { color: var(--text); text-decoration: none; }
-
-        /* Hero */
-        .hero { padding: 96px 0 72px; }
-        .eyebrow {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            color: var(--accent);
-            font-size: 0.95rem;
-            margin-bottom: 14px;
-        }
-        .hero h1 {
-            font-size: clamp(2.4rem, 6vw, 4rem);
-            line-height: 1.1;
-            margin-bottom: 18px;
-        }
-        .hero .lead {
-            font-size: 1.2rem;
-            color: var(--muted);
-            max-width: 680px;
-            margin-bottom: 30px;
-        }
-        .hero .lead strong { color: var(--text); font-weight: 600; }
-        .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 1rem;
-            border: 1px solid var(--border);
-            color: var(--text);
-            background: var(--surface);
-            transition: transform 0.15s, border-color 0.15s;
-        }
-        .btn:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
-        .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-
-        /* Sections */
-        section { padding: 64px 0; border-top: 1px solid var(--border); }
-        .section-title { font-size: 1.8rem; margin-bottom: 8px; }
-        .section-intro { color: var(--muted); margin-bottom: 32px; max-width: 700px; }
-
-        /* About */
-        .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
-        .about-grid p { color: var(--muted); margin-bottom: 16px; }
-        .about-grid p strong { color: var(--text); }
-        .facts { list-style: none; display: grid; gap: 14px; }
-        .facts li {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px 18px;
-        }
-        .facts b { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 2px; }
-
-        /* Projects */
-        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px;
+            height: 100vh;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            padding: 80px 0 48px;
         }
-        .card h3 { font-size: 1.25rem; margin-bottom: 6px; }
-        .card .tags { color: var(--accent); font-size: 0.88rem; margin-bottom: 12px; font-weight: 600; }
-        .card p { color: var(--muted); margin-bottom: 18px; flex: 1; }
-        .card .links { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; }
 
-        .more {
-            margin-top: 28px;
+        .name {
+            font-family: var(--serif);
+            font-size: 2.7rem;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+        .role { font-family: var(--serif); font-size: 1.35rem; margin-top: 10px; color: var(--accent); }
+        .pitch { color: var(--muted); margin-top: 18px; max-width: 30ch; }
+
+        .toc { margin-top: 44px; }
+        .toc ul { list-style: none; }
+        .toc a {
+            display: inline-block;
+            padding: 5px 0 5px 22px;
             color: var(--muted);
+            position: relative;
+            font-size: 1rem;
         }
-        .more strong { color: var(--text); }
-        .more p + p { margin-top: 10px; }
-
-        /* Stack */
-        .stack { display: grid; gap: 14px; }
-        .stack-row {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 16px;
-            align-items: start;
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .stack-row:last-child { border-bottom: 0; }
-        .stack-row h3 { font-size: 1rem; color: var(--muted); font-weight: 600; }
-        .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-        .chips li {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 0.92rem;
-        }
-        .note { color: var(--muted); margin-top: 20px; }
-
-        /* Journey */
-        .timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 24px; display: grid; gap: 26px; }
-        .timeline li { position: relative; }
-        .timeline li::before {
+        .toc a::before {
             content: "";
             position: absolute;
-            left: -31px;
-            top: 8px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--accent);
+            left: 0;
+            top: 50%;
+            width: 10px;
+            height: 1px;
+            background: var(--muted);
+            transition: width 0.2s, background 0.2s;
         }
-        .timeline .when { font-size: 0.85rem; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-        .timeline h3 { font-size: 1.1rem; margin: 2px 0 4px; }
-        .timeline p { color: var(--muted); }
+        .toc a, .toc a:hover { text-decoration: none; }
+        .toc a:hover { color: var(--text); }
+        .toc a[aria-current="true"] { color: var(--text); }
+        .toc a[aria-current="true"]::before { width: 16px; background: var(--accent); height: 2px; }
 
-        details {
-            margin-top: 32px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px 20px;
+        .contact-links { list-style: none; display: grid; gap: 4px; }
+        .contact-links a { color: var(--accent); font-weight: 600; }
+
+        main { padding: 80px 0 40px; }
+        main section { margin-bottom: 112px; scroll-margin-top: 48px; }
+
+        h2 {
+            font-family: var(--serif);
+            font-size: 1.9rem;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 28px;
         }
-        details summary { cursor: pointer; font-weight: 600; }
-        details ul { margin: 14px 0 0 20px; color: var(--muted); display: grid; gap: 8px; }
-        details ul strong { color: var(--text); }
+        h3 { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
 
-        /* AI */
-        .ai p { color: var(--muted); max-width: 720px; margin-bottom: 14px; }
-        .ai strong { color: var(--text); }
+        .prose p { max-width: 62ch; color: var(--muted); margin-bottom: 18px; }
+        .prose strong { color: var(--text); font-weight: 600; }
+
+        .facts { margin-top: 34px; display: grid; gap: 0; max-width: 62ch; border-top: 1px solid var(--line); }
+        .facts div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+        .facts dt { color: var(--text); font-weight: 600; }
+        .facts dd { color: var(--muted); }
+
+        /* Projects */
+        .work { padding: 34px 0; border-top: 1px solid var(--line); }
+        .work:last-of-type { border-bottom: 1px solid var(--line); }
+        .work h3 a {
+            color: var(--text);
+            text-decoration-thickness: 2px;
+            text-decoration-color: var(--text);
+            text-underline-offset: 6px;
+        }
+        .work h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+        .work-tech { color: var(--accent); margin: 6px 0 14px; }
+        .work p { color: var(--muted); max-width: 62ch; }
+        .proof { margin: 16px 0 0 1.2em; color: var(--muted); max-width: 62ch; display: grid; gap: 6px; }
+        .proof li::marker { color: var(--accent); }
+        .work-links { margin-top: 18px; display: flex; gap: 22px; flex-wrap: wrap; font-weight: 600; }
+
+        .more { margin-top: 30px; color: var(--muted); max-width: 62ch; }
+        .more p + p { margin-top: 12px; }
+        .more strong { color: var(--text); }
+
+        /* Journey: cross-section */
+        .section-note { color: var(--muted); max-width: 62ch; margin: -12px 0 28px; }
+        .depth { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
+        .depth.end { margin: 8px 0 0; }
+
+        .strata {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .layer {
+            padding: 26px 30px;
+            color: #11161a;
+            border-top: 1px solid rgba(0, 0, 0, 0.25);
+            background-image:
+                repeating-linear-gradient(176deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 17px),
+                radial-gradient(rgba(0, 0, 0, 0.09) 1.2px, transparent 1.6px);
+            background-size: auto, 23px 19px;
+        }
+        .layer:first-child { border-top: 0; }
+        .layer h3 { font-size: 1.25rem; margin-bottom: 6px; }
+        .layer p { max-width: 58ch; margin-bottom: 8px; }
+        .layer p:last-child { margin-bottom: 0; }
+        .layer .when { font-weight: 600; }
+        .l-now  { background-color: #8fbaa9; }
+        .l-boot { background-color: #a6b48f; }
+        .l-work { background-color: #c9ae85; padding-top: 34px; padding-bottom: 36px; }
+        .l-rock { background-color: #4a4742; color: #ece9e2; padding-top: 30px; padding-bottom: 32px; }
+
+        .js .layer {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .js .strata.is-built .layer { opacity: 1; transform: none; }
+        .js .strata.is-built .l-rock { transition-delay: 0s; }
+        .js .strata.is-built .l-work { transition-delay: 0.22s; }
+        .js .strata.is-built .l-boot { transition-delay: 0.44s; }
+        .js .strata.is-built .l-now  { transition-delay: 0.66s; }
+
+        /* Stack */
+        .stack { max-width: 62ch; border-top: 1px solid var(--line); }
+        .stack div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .stack dt { color: var(--text); font-weight: 600; }
+        .stack dd { color: var(--muted); }
+        .stack-note { margin-top: 20px; color: var(--muted); max-width: 62ch; }
 
         /* Contact */
-        .contact { text-align: center; }
-        .contact .section-intro { margin-left: auto; margin-right: auto; }
-        .contact .actions { justify-content: center; }
+        .big-mail { font-family: var(--serif); font-size: 1.6rem; display: inline-block; margin: 6px 0 18px; }
 
-        footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+        footer { padding: 0 0 56px; color: var(--muted); font-size: 0.95rem; }
 
-        @media (max-width: 760px) {
-            .about-grid { grid-template-columns: 1fr; }
-            .stack-row { grid-template-columns: 1fr; gap: 8px; }
-            .brand { display: none; }
-            .nav .container { justify-content: center; }
-            .nav ul { gap: 16px; flex-wrap: nowrap; }
-            .nav ul a { font-size: 0.9rem; }
-            .hero { padding: 64px 0 48px; }
+        @media (max-width: 900px) {
+            .page { grid-template-columns: 1fr; padding: 0 22px; }
+            .side { position: static; height: auto; padding: 56px 0 8px; }
+            .toc { display: none; }
+            .contact-links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; }
+            main { padding-top: 40px; }
+            main section { margin-bottom: 80px; }
+            .facts div, .stack div { grid-template-columns: 1fr; gap: 2px; }
+            .layer { padding: 22px 20px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .btn { transition: none; }
-            .btn:hover { transform: none; }
+            .js .layer { opacity: 1; transform: none; transition: none; }
+            .toc a::before { transition: none; }
         }
     </style>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#about">Skip to content</a>
 
-    <header class="nav">
-        <div class="container">
-            <a class="brand" href="#top">Theodore Vairaktaris</a>
-            <nav aria-label="Main">
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#stack">Stack</a></li>
-                    <li><a href="#journey">Journey</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <div class="page">
+        <header class="side">
+            <div>
+                <h1 class="name">Theodore Vairaktaris</h1>
+                <p class="role">Backend developer</p>
+                <p class="pitch">I build the parts of a system people never see, and make them reliable. Before code, I spent 15 years in hospitality, where the kitchen, service and bar had to work as one.</p>
 
-    <main id="main">
-        <div class="hero" id="top">
-            <div class="container">
-                <p class="eyebrow">Backend developer · Athens, Greece</p>
-                <h1>Theodore Vairaktaris</h1>
-                <p class="lead">
-                    I build backend systems in <strong>Go</strong>, <strong>JavaScript</strong> and
-                    <strong>Python</strong>, with <strong>SQL</strong> and <strong>Git</strong> as solid foundations.
-                    After 15 years leading teams, I changed careers into software and I'm looking for my first backend role.
-                </p>
-                <div class="actions">
-                    <a class="btn btn-primary" href="#projects">See my projects</a>
-                    <a class="btn" href="#contact">Get in touch</a>
-                </div>
-            </div>
-        </div>
-
-        <section id="about">
-            <div class="container">
-                <h2 class="section-title">About me</h2>
-                <p class="section-intro">A career changer who learns by building, and keeps going until it works properly.</p>
-                <div class="about-grid">
-                    <div>
-                        <p>
-                            I'm a scholarship student at <strong>Zone01 Athens</strong>, a project-based, peer-to-peer
-                            programme where we build real projects through three required semesters in Go,
-                            JavaScript and Rust, then choose a specialization. Before that I completed the
-                            12-month full-stack bootcamp at <strong>Coding Factory 7 (OPA)</strong>.
-                        </p>
-                        <p>
-                            My path into code came after more than 15 years in hospitality and customer service,
-                            including shift management and administrative work with an international humanitarian
-                            organization. I bring clear communication, calm under pressure and attention to detail
-                            to every project.
-                        </p>
-                        <p>
-                            I'm heading towards backend development, with a possible turn towards data, DevOps,
-                            cybersecurity or AI engineering. I haven't chosen yet, and I'm learning in public.
-                        </p>
-                    </div>
-                    <ul class="facts">
-                        <li><b>Now</b>JavaScript at Zone01, growing my Python</li>
-                        <li><b>Next</b>Rust, then a specialization</li>
-                        <li><b>Strong at</b>Git workflow, SQL and database design</li>
-                        <li><b>Looking for</b>A junior backend role, in Athens or remote across Europe</li>
+                <nav class="toc" aria-label="Sections">
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#journey">Journey</a></li>
+                        <li><a href="#stack">Stack</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
-                </div>
+                </nav>
             </div>
-        </section>
 
-        <section id="projects">
-            <div class="container">
-                <h2 class="section-title">Featured projects</h2>
-                <p class="section-intro">Built at Zone01 Athens. The code is public on GitHub.</p>
+            <ul class="contact-links">
+                <li><a href="https://github.com/teovaira" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/theovairaktaris" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="mailto:t.vairaktaris@gmail.com">Email</a></li>
+            </ul>
+        </header>
 
-                <div class="projects">
-                    <article class="card">
-                        <h3>Real-Time Forum</h3>
-                        <p class="tags">Go · WebSockets · SQLite · Docker</p>
-                        <p>A forum with live messaging. The Go server uses a <code>cmd/</code> and <code>internal/</code> layout, runs in a container and is automated with a Makefile.</p>
-                        <div class="links"><a href="https://github.com/teovaira/real-time-forum" target="_blank" rel="noopener noreferrer">View code</a></div>
-                    </article>
-
-                    <article class="card">
-                        <h3>Make Your Game</h3>
-                        <p class="tags">Vanilla JavaScript · Vitest</p>
-                        <p>A Bomberman-style browser game with no framework and no engine: chain-reaction bombs, enemy AI, power-ups, tests and linting. 839 commits.</p>
-                        <div class="links"><a href="https://github.com/teovaira/make-your-game" target="_blank" rel="noopener noreferrer">View code</a></div>
-                    </article>
-
-                    <article class="card">
-                        <h3>Groupie Tracker</h3>
-                        <p class="tags">Go · REST API</p>
-                        <p>A web app that pulls artist data from an API and presents it in the browser, extended with filters and geolocalization.</p>
-                        <div class="links">
-                            <a href="https://github.com/teovaira/groupie-tracker" target="_blank" rel="noopener noreferrer">View code</a>
-                            <a href="https://github.com/teovaira/groupie-tracker-filters" target="_blank" rel="noopener noreferrer">Filters</a>
-                            <a href="https://github.com/teovaira/groupie-tracker-geolocalization" target="_blank" rel="noopener noreferrer">Geolocalization</a>
-                        </div>
-                    </article>
+        <main>
+            <section id="about">
+                <h2>About</h2>
+                <div class="prose">
+                    <p>
+                        I'm a scholarship student at <strong>Zone01 Athens</strong>, a project-based, peer-to-peer
+                        programme where we build real projects through three required semesters in Go, JavaScript
+                        and Rust, then choose a specialization. Before it, I completed the 12-month full-stack
+                        bootcamp at <strong>Coding Factory 7</strong>.
+                    </p>
+                    <p>
+                        I'm heading into backend development with <strong>Go</strong>, <strong>JavaScript</strong>
+                        and <strong>Python</strong>. <strong>Git</strong> and <strong>SQL</strong> are where my
+                        foundations are strongest: I work in branches, keep history clean, and design databases on purpose.
+                    </p>
+                    <p>
+                        I use Claude every day to learn faster, review my own work and test ideas, and I keep
+                        improving how I work with it. I make sure I understand every line I commit.
+                    </p>
                 </div>
+
+                <dl class="facts">
+                    <div><dt>Now</dt><dd>JavaScript at Zone01, and growing my Python.</dd></div>
+                    <div><dt>Next</dt><dd>Rust, then a specialization: DevOps, cybersecurity, or something I haven't found yet.</dd></div>
+                    <div><dt>Direction</dt><dd>Backend development, with an eye on data and AI engineering.</dd></div>
+                    <div><dt>Looking for</dt><dd>A junior backend role, in Athens or remote across Europe.</dd></div>
+                </dl>
+            </section>
+
+            <section id="projects">
+                <h2>Projects</h2>
+                <p class="section-note">Built at Zone01 Athens. The code is public on GitHub.</p>
+
+                <article class="work">
+                    <h3><a href="https://github.com/teovaira/real-time-forum" target="_blank" rel="noopener noreferrer">Real-Time Forum</a></h3>
+                    <p class="work-tech">Go, WebSockets, SQLite, Docker</p>
+                    <p>A forum where messages arrive live, without refreshing the page.</p>
+                    <ul class="proof">
+                        <li>Go server organised with <code>cmd/</code> and <code>internal/</code>, the standard Go project layout.</li>
+                        <li>Runs in a container, with a Makefile for repeatable builds.</li>
+                        <li>Developed on a <code>develop</code> branch with 61 commits.</li>
+                    </ul>
+                    <p class="work-links"><a href="https://github.com/teovaira/real-time-forum" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+                </article>
+
+                <article class="work">
+                    <h3><a href="https://github.com/teovaira/make-your-game" target="_blank" rel="noopener noreferrer">Make Your Game</a></h3>
+                    <p class="work-tech">Vanilla JavaScript, Vitest</p>
+                    <p>A Bomberman-style game that runs in the browser, written without a framework or a game engine.</p>
+                    <ul class="proof">
+                        <li>Generated boards, chain-reaction bombs, enemy AI and power-ups.</li>
+                        <li>Tests with Vitest, linting and formatting with ESLint and Prettier.</li>
+                        <li>839 commits, with a README, contributing guide and changelog.</li>
+                    </ul>
+                    <p class="work-links"><a href="https://github.com/teovaira/make-your-game" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+                </article>
+
+                <article class="work">
+                    <h3><a href="https://github.com/teovaira/groupie-tracker" target="_blank" rel="noopener noreferrer">Groupie Tracker</a></h3>
+                    <p class="work-tech">Go, REST API</p>
+                    <p>A web app that pulls artist data from an API and presents it in the browser, later extended with filters and geolocalization.</p>
+                    <p class="work-links">
+                        <a href="https://github.com/teovaira/groupie-tracker" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+                        <a href="https://github.com/teovaira/groupie-tracker-filters" target="_blank" rel="noopener noreferrer">Filters version</a>
+                        <a href="https://github.com/teovaira/groupie-tracker-geolocalization" target="_blank" rel="noopener noreferrer">Geolocalization version</a>
+                    </p>
+                </article>
 
                 <div class="more">
-                    <p><strong>More work:</strong>
+                    <p><strong>More work.</strong>
                         <a href="https://github.com/teovaira/sortable" target="_blank" rel="noopener noreferrer">Sortable</a>
-                        (team project: searchable, sortable data table in vanilla JavaScript, with tests) ·
-                        <a href="https://github.com/teovaira/push-swap" target="_blank" rel="noopener noreferrer">push-swap</a> ·
-                        <a href="https://github.com/teovaira/lem-in" target="_blank" rel="noopener noreferrer">lem-in</a> ·
-                        <a href="https://github.com/teovaira/net-cat" target="_blank" rel="noopener noreferrer">net-cat</a> ·
-                        <a href="https://github.com/teovaira/go-reloaded" target="_blank" rel="noopener noreferrer">go-reloaded</a>
+                        is a team project: a searchable, sortable data table in vanilla JavaScript, with tests.
+                        I also built
+                        <a href="https://github.com/teovaira/push-swap" target="_blank" rel="noopener noreferrer">push-swap</a>,
+                        <a href="https://github.com/teovaira/lem-in" target="_blank" rel="noopener noreferrer">lem-in</a>,
+                        <a href="https://github.com/teovaira/net-cat" target="_blank" rel="noopener noreferrer">net-cat</a> and
+                        <a href="https://github.com/teovaira/go-reloaded" target="_blank" rel="noopener noreferrer">go-reloaded</a>.
                     </p>
-                    <p><strong>Earlier work:</strong>
-                        <a href="https://github.com/teovaira/goal-app" target="_blank" rel="noopener noreferrer">Goal Tracker</a>,
-                        a full-stack app (React, TypeScript, Node, Express, MongoDB) with OAuth 2.0 and JWT authentication,
-                        built at Coding Factory 7.
-                        <!-- Add the live demo link here once it loads reliably:
+                    <p><strong>Earlier work.</strong>
+                        <a href="https://github.com/teovaira/goal-app" target="_blank" rel="noopener noreferrer">Goal Tracker</a>
+                        is a full-stack app (React, TypeScript, Node, Express, MongoDB) with OAuth 2.0 and JWT
+                        sign-in, built at Coding Factory 7.
+                        <!-- Add the live demo here once it loads reliably:
                              <a href="https://goal-app-wheat.vercel.app/">Live demo</a> -->
                     </p>
-                    <p><a href="https://github.com/teovaira?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub →</a></p>
+                    <p><a href="https://github.com/teovaira?tab=repositories" target="_blank" rel="noopener noreferrer">See every repository on GitHub</a></p>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section id="stack">
-            <div class="container">
-                <h2 class="section-title">Tech stack</h2>
-                <p class="section-intro">Tools I have used in real projects.</p>
-                <div class="stack">
-                    <div class="stack-row">
-                        <h3>Languages</h3>
-                        <ul class="chips"><li>Go</li><li>JavaScript</li><li>Python</li><li>SQL</li></ul>
-                    </div>
-                    <div class="stack-row">
-                        <h3>Databases</h3>
-                        <ul class="chips"><li>SQLite</li><li>MongoDB</li><li>SQL Server</li></ul>
-                    </div>
-                    <div class="stack-row">
-                        <h3>Backend</h3>
-                        <ul class="chips"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>WebSockets</li></ul>
-                    </div>
-                    <div class="stack-row">
-                        <h3>Tools</h3>
-                        <ul class="chips"><li>Git</li><li>GitHub</li><li>Docker</li><li>Make</li><li>Linux</li><li>Claude</li></ul>
-                    </div>
-                    <div class="stack-row">
-                        <h3>Frontend</h3>
-                        <ul class="chips"><li>React</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li></ul>
-                    </div>
-                </div>
-                <p class="note">Learning next: Rust.</p>
-            </div>
-        </section>
+            <section id="journey">
+                <h2>Journey</h2>
+                <p class="section-note">Backend work happens under the surface, so I drew my path as a cross-section: the newest layer on top, the oldest at the bottom.</p>
 
-        <section id="journey">
-            <div class="container">
-                <h2 class="section-title">Journey</h2>
-                <p class="section-intro">How I got here.</p>
-                <ol class="timeline">
-                    <li>
-                        <span class="when">Oct 2025 – now</span>
-                        <h3>Zone01 Athens, Software Development Programme</h3>
-                        <p>Project-based and peer-to-peer. Go, JavaScript and Rust, then a specialization. Admitted by scholarship through a 3-phase selection.</p>
+                <div class="depth" aria-hidden="true"><span>Surface, today</span></div>
+                <ol class="strata" id="strata">
+                    <li class="layer l-now">
+                        <h3>Zone01 Athens</h3>
+                        <p class="when">Since October 2025</p>
+                        <p>Project-based and peer-to-peer: Go, then JavaScript, then Rust, then a specialization. Admitted by scholarship through a 3-phase selection.</p>
                     </li>
-                    <li>
-                        <span class="when">Before</span>
-                        <h3>Coding Factory 7 (OPA), full-stack bootcamp</h3>
-                        <p>12 months, fast-paced and broad: JavaScript, React, MongoDB, relational databases and more. Capstone project: Goal Tracker.</p>
+                    <li class="layer l-boot">
+                        <h3>Coding Factory 7</h3>
+                        <p class="when">12-month full-stack bootcamp</p>
+                        <p>Fast-paced and broad: JavaScript, React, MongoDB, relational databases and more. Capstone project: Goal Tracker.</p>
                     </li>
-                    <li>
-                        <span class="when">Earlier</span>
-                        <h3>15+ years in hospitality and humanitarian work</h3>
-                        <p>Team leadership, customer service and administrative work with an international humanitarian organization.</p>
+                    <li class="layer l-work">
+                        <h3>15 years in hospitality and humanitarian work</h3>
+                        <p class="when">Shift management, customer service, administration</p>
+                        <p>Kitchen, service and bar working as one taught me how the parts of a system depend on each other.</p>
+                        <p>Training more than 50 people taught me to document and explain clearly.</p>
+                        <p>Coordinating medical referrals left no room for sloppy data.</p>
                     </li>
-                    <li>
-                        <span class="when">Degree</span>
+                    <li class="layer l-rock">
                         <h3>BA in History, Archaeology and History of Art</h3>
-                        <p>National and Kapodistrian University of Athens.</p>
+                        <p class="when">National and Kapodistrian University of Athens</p>
+                        <p>Reading evidence carefully is still the habit I rely on when I debug.</p>
                     </li>
                 </ol>
+                <div class="depth end" aria-hidden="true"><span>Bedrock</span></div>
+            </section>
 
-                <details>
-                    <summary>What I bring from my previous career</summary>
-                    <ul>
-                        <li><strong>User empathy:</strong> years of solving real people's problems shape how I design APIs and error messages.</li>
-                        <li><strong>Systems thinking:</strong> coordinating kitchen, service and bar taught me how parts of a system depend on each other.</li>
-                        <li><strong>Team leadership:</strong> I trained 50+ people, so I document clearly and explain well.</li>
-                        <li><strong>Calm under pressure:</strong> I stay steady when problems hit deadlines.</li>
-                        <li><strong>Attention to detail:</strong> referral coordination work leaves no room for sloppy data.</li>
-                    </ul>
-                </details>
-            </div>
-        </section>
+            <section id="stack">
+                <h2>Stack</h2>
+                <dl class="stack">
+                    <div><dt>Languages</dt><dd>Go, JavaScript, Python, SQL</dd></div>
+                    <div><dt>Databases</dt><dd>SQLite, MongoDB, SQL Server</dd></div>
+                    <div><dt>Backend</dt><dd>Node.js, Express, REST APIs, WebSockets</dd></div>
+                    <div><dt>Tools</dt><dd>Git, GitHub, Docker, Make, Linux, Claude</dd></div>
+                    <div><dt>Frontend</dt><dd>React, HTML, CSS, Tailwind CSS</dd></div>
+                </dl>
+                <p class="stack-note">Learning next: Rust.</p>
+            </section>
 
-        <section id="ai" class="ai">
-            <div class="container">
-                <h2 class="section-title">How I work with AI</h2>
-                <p class="section-intro">Using AI well is a skill, and I treat it like one.</p>
-                <p>I use <strong>Claude</strong> every day as a learning and engineering partner, and I keep improving how I work with it. I use it to explain, review and test ideas, and I make sure I understand every line I commit.</p>
-            </div>
-        </section>
-
-        <section id="contact" class="contact">
-            <div class="container">
-                <h2 class="section-title">Let's talk</h2>
-                <p class="section-intro">I'm looking for my first backend developer role, in Athens or remote across Europe. I'm also open to collaboration and conversation with other developers.</p>
-                <div class="actions">
-                    <a class="btn btn-primary" href="mailto:t.vairaktaris@gmail.com">Email me</a>
-                    <a class="btn" href="https://www.linkedin.com/in/theovairaktaris" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a class="btn" href="https://github.com/teovaira" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <section id="contact">
+                <h2>Contact</h2>
+                <div class="prose">
+                    <p>I'm looking for my first backend developer role, in Athens or remote across Europe. I'm also happy to talk about projects, or about changing careers into software.</p>
                 </div>
-            </div>
-        </section>
-    </main>
+                <a class="big-mail" href="mailto:t.vairaktaris@gmail.com">t.vairaktaris@gmail.com</a>
+                <p><a href="https://www.linkedin.com/in/theovairaktaris" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                   &nbsp;&nbsp;<a href="https://github.com/teovaira" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            </section>
 
-    <footer>
-        <div class="container">
-            <p>© 2026 Theodore Vairaktaris · Athens, Greece</p>
-        </div>
-    </footer>
+            <footer>© 2026 Theodore Vairaktaris, Athens, Greece</footer>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            // Highlight the current section in the side navigation.
+            var links = document.querySelectorAll('.toc a');
+            var sections = Array.prototype.map.call(links, function (a) {
+                return document.querySelector(a.getAttribute('href'));
+            });
+            function setCurrent(id) {
+                links.forEach(function (a) {
+                    if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+                    else a.removeAttribute('aria-current');
+                });
+            }
+            if ('IntersectionObserver' in window) {
+                var spy = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) { if (e.isIntersecting) setCurrent(e.target.id); });
+                }, { rootMargin: '-35% 0px -55% 0px' });
+                sections.forEach(function (s) { if (s) spy.observe(s); });
+
+                // Build the cross-section once, when it first comes into view.
+                var strata = document.getElementById('strata');
+                var build = new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) {
+                        strata.classList.add('is-built');
+                        build.disconnect();
+                    }
+                }, { threshold: 0.2 });
+                build.observe(strata);
+            } else {
+                document.getElementById('strata').classList.add('is-built');
+            }
+        })();
+    </script>
 </body>
 </html>
